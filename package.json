@@ -1,0 +1,17 @@
+{
+  "name": "edusphere",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["apps/web", "apps/api"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @edusphere/api\" \"npm run dev --workspace @edusphere/web\"",
+    "dev:api": "npm run dev --workspace @edusphere/api",
+    "dev:web": "npm run dev --workspace @edusphere/web",
+    "build": "npm run build --workspace @edusphere/api && npm run build --workspace @edusphere/web",
+    "test": "npm run test --workspace @edusphere/api",
+    "db:up": "docker compose up -d postgres redis",
+    "db:down": "docker compose down",
+    "seed": "npm run seed --workspace @edusphere/api"
+  },
+  "devDependencies": {"concurrently": "^9.1.2"}
+}
